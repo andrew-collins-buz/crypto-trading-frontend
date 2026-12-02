@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+
+  /* RGB channels so Tailwind opacity modifiers work */
+  --hive-bg: 17 19 24;
+  --hive-panel: 27 31 40;
+  --hive-border: 44 51 64;
+  --hive-muted: 139 147 167;
+  --hive-ink: 238 241 246;
+  --hive-accent: 242 183 5;
+  --hive-accent-dim: 196 146 4;
+  --hive-signal: 45 212 191;
+  --hive-wash: rgba(242, 183, 5, 0.08);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Sora", "Figtree", system-ui, sans-serif;
+  color: rgb(var(--hive-ink));
+  background-color: rgb(var(--hive-bg));
+  background-image:
+    radial-gradient(900px 420px at 8% -8%, var(--hive-wash), transparent 55%),
+    radial-gradient(700px 360px at 92% 0%, rgba(45, 212, 191, 0.05), transparent 50%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Bricolage Grotesque", "Sora", system-ui, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+@layer utilities {
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply overflow-hidden rounded-[16px] border border-hive-border bg-hive-panel/95 shadow-glass;
+    background-image: linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.035),
+      transparent 32%
+    );
+  }
+
+  .btn-primary {
+    @apply inline-flex h-10 items-center gap-2 rounded-xl bg-hive-yellow px-4 text-[13px] font-semibold text-[#14110a] transition hover:brightness-110;
+    box-shadow: 0 6px 18px rgba(242, 183, 5, 0.18);
+  }
+
+  .btn-ghost {
+    @apply inline-flex h-10 items-center gap-2 rounded-xl border border-hive-border bg-white/[0.03] px-4 text-[13px] font-medium text-hive-ink/90 transition hover:border-hive-yellow/35 hover:bg-white/[0.06];
+  }
+}

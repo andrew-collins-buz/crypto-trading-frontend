@@ -1,0 +1,11 @@
+# Hive Network contracts
+
+Hardhat project for `PredictionRegistry`.
+
+```bash
+npm install
+npx hardhat compile
+npx hardhat test
+npx hardhat node
+npx hardhat run scripts/deploy.ts --network localhost
+```

@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+.env
+
+# Build
+dist/
+build/
+*.tsbuildinfo
+
+# Env / secrets
+
+# Vite
+.vite/
+
+# Logs (keep folder placeholders)
+logs/**
+!logs/**/
+!logs/**/.gitkeep
+*.log
+
+# Local / temp
+tmp-*.js
+tmp/
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+# Hardhat (contracts/)
+contracts/cache/
+contracts/artifacts/
+contracts/typechain-types/
+contracts/coverage/
+contracts/coverage.json
+contracts/deployments/localhost.json
+contracts/node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Vercel
+.vercel/
